@@ -1,5 +1,5 @@
 import { Schema } from 'mongoose';
-import { NotificationGroup, NotificationStatus, NotificationType } from '../libs/enums/notification.enum.js';
+import { NotificationGroup, NotificationStatus, NotificationType } from '../libs/enums/notification.enum';
 
 const NotificationSchema = new Schema(
 	{
