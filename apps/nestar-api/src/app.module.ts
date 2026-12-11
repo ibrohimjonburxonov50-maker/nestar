@@ -6,6 +6,7 @@ import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver } from '@nestjs/apollo';
 import { ComponentsModule } from './components/components.module';
 import { DatabaseModule } from './database/database.module';
+import { T } from 'vitest/dist/chunks/traces.d.D2T_R8rx';
 
 @Module({
   imports: [
@@ -15,6 +16,15 @@ import { DatabaseModule } from './database/database.module';
       playground: true,
       uploads: false,
       autoSchemaFile: true,
+      formatError: (error: T | any) => {
+        const graphQLFormattedError = {
+          code: error?.extensions?.code,
+          message:
+            error?.extensions?.exception?.response?.message || error?.extensions?.response?.message || error?.message,
+        };
+        console.log('GRAPHQL GLOBAL ERR:', graphQLFormattedError);
+        return graphQLFormattedError;
+      },
     }),
     ComponentsModule,
     DatabaseModule,
