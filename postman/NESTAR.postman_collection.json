@@ -1,0 +1,322 @@
+{
+    "info": {
+        "name": "NESTAR",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "member",
+            "item": [
+                {
+                    "name": "Signup",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "graphql",
+                            "graphql": {
+                                "query": "mutation Signup($input: MemberInput!) {\n    signup(input: $input) {\n        _id\n        memberType\n        memberStatus\n        memberAuthType\n        memberPhone\n        memberNick\n        memberFullName\n        memberImage\n        memberAddress\n        memberDesc\n        memberProperties\n        memberArticles\n        memberFollowers\n        memberFollowings\n        memberPoints\n        memberLikes\n        memberViews\n        memberComments\n        memberRank\n        memberWarnings\n        memberBlocks\n        deletedAt\n        createdAt\n        updatedAt\n        accessToken\n    }\n}",
+                                "variables": "{\n    \"input\": {\n        \"memberNick\": \"Martin\",\n        \"memberPhone\": \"01024694424\",\n        \"memberPassword\": \"12345\",\n        \"memberType\": \"AGENT\"\n    }\n}"
+                            }
+                        },
+                        "url": {
+                            "raw": "localhost:3007/graphql",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "3007",
+                            "path": [
+                                "graphql"
+                            ]
+                        },
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "const json = pm.response.json();",
+                                    "const member = json.data && Object.values(json.data)[0];",
+                                    "if (member && member.accessToken) {",
+                                    "    const key = { USER: 'user', AGENT: 'agent', ADMIN: 'admin' }[member.memberType];",
+                                    "    pm.environment.set(key, member.accessToken);",
+                                    "    if (member.memberType === 'AGENT') pm.environment.set('agentId', member._id);",
+                                    "    console.log(`token saved to {{${key}}}`);",
+                                    "}"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Login",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "graphql",
+                            "graphql": {
+                                "query": "mutation Login($input: LoginInput!) {\n    login(input: $input) {\n        _id\n        memberType\n        memberStatus\n        memberAuthType\n        memberPhone\n        memberNick\n        memberFullName\n        memberImage\n        memberAddress\n        memberDesc\n        memberProperties\n        memberArticles\n        memberFollowers\n        memberFollowings\n        memberPoints\n        memberLikes\n        memberViews\n        memberComments\n        memberRank\n        memberWarnings\n        memberBlocks\n        deletedAt\n        createdAt\n        updatedAt\n        accessToken\n    }\n}",
+                                "variables": "{\n    \"input\": {\n        \"memberNick\": \"Martin\",\n        \"memberPassword\": \"12345\"\n    }\n}"
+                            }
+                        },
+                        "url": {
+                            "raw": "localhost:3007/graphql",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "3007",
+                            "path": [
+                                "graphql"
+                            ]
+                        },
+                        "auth": {
+                            "type": "noauth"
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "const json = pm.response.json();",
+                                    "const member = json.data && Object.values(json.data)[0];",
+                                    "if (member && member.accessToken) {",
+                                    "    const key = { USER: 'user', AGENT: 'agent', ADMIN: 'admin' }[member.memberType];",
+                                    "    pm.environment.set(key, member.accessToken);",
+                                    "    if (member.memberType === 'AGENT') pm.environment.set('agentId', member._id);",
+                                    "    console.log(`token saved to {{${key}}}`);",
+                                    "}"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "CheckAuth",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "graphql",
+                            "graphql": {
+                                "query": "query CheckAuth {\n    checkAuth\n}",
+                                "variables": "{}"
+                            }
+                        },
+                        "url": {
+                            "raw": "localhost:3007/graphql",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "3007",
+                            "path": [
+                                "graphql"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{user}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "CheckAuthRoles",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "graphql",
+                            "graphql": {
+                                "query": "query CheckAuthRoles {\n    checkAuthRoles\n    sayHello\n}",
+                                "variables": "{}"
+                            }
+                        },
+                        "url": {
+                            "raw": "localhost:3007/graphql",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "3007",
+                            "path": [
+                                "graphql"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{agent}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "UpdateMember",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "graphql",
+                            "graphql": {
+                                "query": "mutation UpdateMember($input: MemberUpdate!) {\n    updateMember(input: $input) {\n        _id\n        memberType\n        memberStatus\n        memberAuthType\n        memberPhone\n        memberNick\n        memberFullName\n        memberImage\n        memberAddress\n        memberDesc\n        memberProperties\n        memberArticles\n        memberFollowers\n        memberFollowings\n        memberPoints\n        memberLikes\n        memberViews\n        memberComments\n        memberRank\n        memberWarnings\n        memberBlocks\n        deletedAt\n        createdAt\n        updatedAt\n        accessToken\n    }\n}",
+                                "variables": "{\n    \"input\": {\n        \"_id\": \"{{agentId}}\",\n        \"memberFullName\": \"Martin Kim\",\n        \"memberAddress\": \"Seoul, Korea\",\n        \"memberDesc\": \"Real estate agent\"\n    }\n}"
+                            }
+                        },
+                        "url": {
+                            "raw": "localhost:3007/graphql",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "3007",
+                            "path": [
+                                "graphql"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{agent}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    },
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "type": "text/javascript",
+                                "exec": [
+                                    "const json = pm.response.json();",
+                                    "const member = json.data && Object.values(json.data)[0];",
+                                    "if (member && member.accessToken) {",
+                                    "    const key = { USER: 'user', AGENT: 'agent', ADMIN: 'admin' }[member.memberType];",
+                                    "    pm.environment.set(key, member.accessToken);",
+                                    "    if (member.memberType === 'AGENT') pm.environment.set('agentId', member._id);",
+                                    "    console.log(`token saved to {{${key}}}`);",
+                                    "}"
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "GetAllMembersByAdmin",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "graphql",
+                            "graphql": {
+                                "query": "query GetAllMembersByAdmin($input: MembersInquiry!) {\n    getAllMembersByAdmin(input: $input) {\n        list {\n            _id\n            memberType\n            memberStatus\n            memberAuthType\n            memberPhone\n            memberNick\n            memberFullName\n            memberImage\n            memberAddress\n            memberDesc\n            memberProperties\n            memberArticles\n            memberFollowers\n            memberFollowings\n            memberPoints\n            memberLikes\n            memberViews\n            memberComments\n            memberRank\n            memberWarnings\n            memberBlocks\n            deletedAt\n            createdAt\n            updatedAt\n        }\n        metaCounter {\n            total\n        }\n    }\n}",
+                                "variables": "{\n    \"input\": {\n        \"page\": 1,\n        \"limit\": 10,\n        \"sort\": \"createdAt\",\n        \"direction\": \"DESC\",\n        \"search\": {}\n    }\n}"
+                            }
+                        },
+                        "url": {
+                            "raw": "localhost:3007/graphql",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "3007",
+                            "path": [
+                                "graphql"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{admin}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "GetMember",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "graphql",
+                            "graphql": {
+                                "query": "query GetMember($input: String!) {\n    getMember(memberId: $input) {\n        _id\n        memberType\n        memberStatus\n        memberAuthType\n        memberPhone\n        memberNick\n        memberFullName\n        memberImage\n        memberAddress\n        memberDesc\n        memberProperties\n        memberArticles\n        memberFollowers\n        memberFollowings\n        memberPoints\n        memberLikes\n        memberViews\n        memberComments\n        memberRank\n        memberWarnings\n        memberBlocks\n        deletedAt\n        createdAt\n        updatedAt\n    }\n}",
+                                "variables": "{\n    \"input\": \"{{agentId}}\"\n}"
+                            }
+                        },
+                        "url": {
+                            "raw": "localhost:3007/graphql",
+                            "host": [
+                                "localhost"
+                            ],
+                            "port": "3007",
+                            "path": [
+                                "graphql"
+                            ]
+                        },
+                        "auth": {
+                            "type": "bearer",
+                            "bearer": [
+                                {
+                                    "key": "token",
+                                    "value": "{{user}}",
+                                    "type": "string"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "property",
+            "item": []
+        },
+        {
+            "name": "SayHello",
+            "request": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                    "mode": "graphql",
+                    "graphql": {
+                        "query": "query SayHello {\n    sayHello\n}",
+                        "variables": "{}"
+                    }
+                },
+                "url": {
+                    "raw": "localhost:3007/graphql",
+                    "host": [
+                        "localhost"
+                    ],
+                    "port": "3007",
+                    "path": [
+                        "graphql"
+                    ]
+                },
+                "auth": {
+                    "type": "noauth"
+                }
+            }
+        }
+    ]
+}
