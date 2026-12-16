@@ -1,0 +1,1009 @@
+{
+  "info": {
+    "name": "Nestar API (GraphQL)",
+    "description": "Nestar GraphQL API — barcha so'rovlar `POST {{baseUrl}}/graphql`.\n\nTartib: **Auth** papkasidagi signup/login so'rovlari tokenlarni avtomatik `userToken`, `agentToken`, `adminToken` o'zgaruvchilariga saqlaydi, qolgan so'rovlar `Authorization: Bearer {{...}}` header bilan shu tokenlardan foydalanadi.\n\nButun kolleksiyani **Run collection** bilan yuqoridan pastga ishga tushirsa bo'ladi. Har safar yangi bazada ishlatish uchun `nickSuffix` o'zgaruvchisini o'zgartiring (masalan `2`, `3`) — nick va telefonlar unikal bo'lishi kerak.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3007"
+    },
+    {
+      "key": "nickSuffix",
+      "value": "1"
+    },
+    {
+      "key": "userToken",
+      "value": ""
+    },
+    {
+      "key": "agentToken",
+      "value": ""
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "agentId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "signup — USER",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "mutation Signup($input: MemberInput!) {\n  signup(input: $input) {\n    _id\n        memberType\n        memberStatus\n        memberAuthType\n        memberPhone\n        memberNick\n        memberFullName\n        memberImage\n        memberAddress\n        memberDesc\n        memberProperties\n        memberArticles\n        memberFollowers\n        memberFollowings\n        memberPoints\n        memberLikes\n        memberViews\n        memberComments\n        memberRank\n        memberWarnings\n        memberBlocks\n        deletedAt\n        createdAt\n        updatedAt\n    accessToken\n  }\n}",
+                "variables": "{\n  \"input\": {\n    \"memberNick\": \"user{{nickSuffix}}\",\n    \"memberPhone\": \"0101000000{{nickSuffix}}\",\n    \"memberPassword\": \"12345\"\n  }\n}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": "Yangi USER. Token va _id collection o'zgaruvchilariga saqlanadi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test('no GraphQL errors', () => pm.expect(json.errors, JSON.stringify(json.errors)).to.be.undefined);",
+                  "const result = json.data && Object.values(json.data)[0];",
+                  "if (result && result.accessToken) pm.collectionVariables.set('userToken', result.accessToken);",
+                  "if (result && result._id) pm.collectionVariables.set('userId', result._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "signup — AGENT",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "mutation Signup($input: MemberInput!) {\n  signup(input: $input) {\n    _id\n        memberType\n        memberStatus\n        memberAuthType\n        memberPhone\n        memberNick\n        memberFullName\n        memberImage\n        memberAddress\n        memberDesc\n        memberProperties\n        memberArticles\n        memberFollowers\n        memberFollowings\n        memberPoints\n        memberLikes\n        memberViews\n        memberComments\n        memberRank\n        memberWarnings\n        memberBlocks\n        deletedAt\n        createdAt\n        updatedAt\n    accessToken\n  }\n}",
+                "variables": "{\n  \"input\": {\n    \"memberNick\": \"agent{{nickSuffix}}\",\n    \"memberPhone\": \"0102000000{{nickSuffix}}\",\n    \"memberPassword\": \"12345\",\n    \"memberType\": \"AGENT\"\n  }\n}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test('no GraphQL errors', () => pm.expect(json.errors, JSON.stringify(json.errors)).to.be.undefined);",
+                  "const result = json.data && Object.values(json.data)[0];",
+                  "if (result && result.accessToken) pm.collectionVariables.set('agentToken', result.accessToken);",
+                  "if (result && result._id) pm.collectionVariables.set('agentId', result._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "signup — ADMIN",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "mutation Signup($input: MemberInput!) {\n  signup(input: $input) {\n    _id\n        memberType\n        memberStatus\n        memberAuthType\n        memberPhone\n        memberNick\n        memberFullName\n        memberImage\n        memberAddress\n        memberDesc\n        memberProperties\n        memberArticles\n        memberFollowers\n        memberFollowings\n        memberPoints\n        memberLikes\n        memberViews\n        memberComments\n        memberRank\n        memberWarnings\n        memberBlocks\n        deletedAt\n        createdAt\n        updatedAt\n    accessToken\n  }\n}",
+                "variables": "{\n  \"input\": {\n    \"memberNick\": \"admin{{nickSuffix}}\",\n    \"memberPhone\": \"0103000000{{nickSuffix}}\",\n    \"memberPassword\": \"12345\",\n    \"memberType\": \"ADMIN\"\n  }\n}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": "Hozircha memberType'ni signup'da istalgan kishi ADMIN qilib yubora oladi — bu faqat test uchun qulay."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test('no GraphQL errors', () => pm.expect(json.errors, JSON.stringify(json.errors)).to.be.undefined);",
+                  "const result = json.data && Object.values(json.data)[0];",
+                  "if (result && result.accessToken) pm.collectionVariables.set('adminToken', result.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "login — USER",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "mutation Login($input: LoginInput!) {\n  login(input: $input) {\n    _id\n        memberType\n        memberStatus\n        memberAuthType\n        memberPhone\n        memberNick\n        memberFullName\n        memberImage\n        memberAddress\n        memberDesc\n        memberProperties\n        memberArticles\n        memberFollowers\n        memberFollowings\n        memberPoints\n        memberLikes\n        memberViews\n        memberComments\n        memberRank\n        memberWarnings\n        memberBlocks\n        deletedAt\n        createdAt\n        updatedAt\n    accessToken\n  }\n}",
+                "variables": "{\n  \"input\": {\n    \"memberNick\": \"user{{nickSuffix}}\",\n    \"memberPassword\": \"12345\"\n  }\n}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test('no GraphQL errors', () => pm.expect(json.errors, JSON.stringify(json.errors)).to.be.undefined);",
+                  "const result = json.data && Object.values(json.data)[0];",
+                  "if (result && result.accessToken) pm.collectionVariables.set('userToken', result.accessToken);",
+                  "if (result && result._id) pm.collectionVariables.set('userId', result._id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "login — wrong password",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "mutation Login($input: LoginInput!) {\n  login(input: $input) {\n    _id\n        memberType\n        memberStatus\n        memberAuthType\n        memberPhone\n        memberNick\n        memberFullName\n        memberImage\n        memberAddress\n        memberDesc\n        memberProperties\n        memberArticles\n        memberFollowers\n        memberFollowings\n        memberPoints\n        memberLikes\n        memberViews\n        memberComments\n        memberRank\n        memberWarnings\n        memberBlocks\n        deletedAt\n        createdAt\n        updatedAt\n    accessToken\n  }\n}",
+                "variables": "{\n  \"input\": {\n    \"memberNick\": \"user{{nickSuffix}}\",\n    \"memberPassword\": \"99999\"\n  }\n}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test('fails with: Wrong password, try again!', () => pm.expect(json.errors && json.errors[0].message).to.eql(\"Wrong password, try again!\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "login — unknown nick",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "mutation Login($input: LoginInput!) {\n  login(input: $input) {\n    _id\n        memberType\n        memberStatus\n        memberAuthType\n        memberPhone\n        memberNick\n        memberFullName\n        memberImage\n        memberAddress\n        memberDesc\n        memberProperties\n        memberArticles\n        memberFollowers\n        memberFollowings\n        memberPoints\n        memberLikes\n        memberViews\n        memberComments\n        memberRank\n        memberWarnings\n        memberBlocks\n        deletedAt\n        createdAt\n        updatedAt\n    accessToken\n  }\n}",
+                "variables": "{\n  \"input\": {\n    \"memberNick\": \"nobody_x\",\n    \"memberPassword\": \"12345\"\n  }\n}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test('fails with: No member with that member nick!', () => pm.expect(json.errors && json.errors[0].message).to.eql(\"No member with that member nick!\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "signup — duplicate nick",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "mutation Signup($input: MemberInput!) {\n  signup(input: $input) {\n    _id\n        memberType\n        memberStatus\n        memberAuthType\n        memberPhone\n        memberNick\n        memberFullName\n        memberImage\n        memberAddress\n        memberDesc\n        memberProperties\n        memberArticles\n        memberFollowers\n        memberFollowings\n        memberPoints\n        memberLikes\n        memberViews\n        memberComments\n        memberRank\n        memberWarnings\n        memberBlocks\n        deletedAt\n        createdAt\n        updatedAt\n    accessToken\n  }\n}",
+                "variables": "{\n  \"input\": {\n    \"memberNick\": \"user{{nickSuffix}}\",\n    \"memberPhone\": \"0109999999{{nickSuffix}}\",\n    \"memberPassword\": \"12345\"\n  }\n}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test('fails with: This member nick or phone is already used!', () => pm.expect(json.errors && json.errors[0].message).to.eql(\"This member nick or phone is already used!\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "checkAuth",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "query CheckAuth {\n  checkAuth\n}",
+                "variables": "{}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": "AuthGuard: token bo'lsa `Hi <nick>`."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test('no GraphQL errors', () => pm.expect(json.errors, JSON.stringify(json.errors)).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "checkAuth — no token",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "query CheckAuth {\n  checkAuth\n}",
+                "variables": "{}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test('fails with: Bearer Token is not provided!', () => pm.expect(json.errors && json.errors[0].message).to.eql(\"Bearer Token is not provided!\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "checkAuthRoles — USER/AGENT",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{agentToken}}"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "query CheckAuthRoles {\n  checkAuthRoles\n}",
+                "variables": "{}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": "RolesGuard: faqat USER va AGENT."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test('no GraphQL errors', () => pm.expect(json.errors, JSON.stringify(json.errors)).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "checkAuthRoles — ADMIN (forbidden)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "query CheckAuthRoles {\n  checkAuthRoles\n}",
+                "variables": "{}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test('fails with: Allowed only for members with specific roles!', () => pm.expect(json.errors && json.errors[0].message).to.eql(\"Allowed only for members with specific roles!\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Member",
+      "item": [
+        {
+          "name": "updateMember",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "mutation UpdateMember($input: MemberUpdate!) {\n  updateMember(input: $input) {\n    _id\n        memberType\n        memberStatus\n        memberAuthType\n        memberPhone\n        memberNick\n        memberFullName\n        memberImage\n        memberAddress\n        memberDesc\n        memberProperties\n        memberArticles\n        memberFollowers\n        memberFollowings\n        memberPoints\n        memberLikes\n        memberViews\n        memberComments\n        memberRank\n        memberWarnings\n        memberBlocks\n        deletedAt\n        createdAt\n        updatedAt\n    accessToken\n  }\n}",
+                "variables": "{\n  \"input\": {\n    \"_id\": \"{{userId}}\",\n    \"memberFullName\": \"Test User\",\n    \"memberAddress\": \"Seoul, Korea\",\n    \"memberDesc\": \"Updated from Postman\"\n  }\n}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": "O'z profilini yangilaydi. `_id` majburiy (DTO), lekin resolver uni o'chirib tashlaydi va tokendagi _id ishlatiladi. Javobda yangi accessToken keladi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test('no GraphQL errors', () => pm.expect(json.errors, JSON.stringify(json.errors)).to.be.undefined);",
+                  "const result = json.data && Object.values(json.data)[0];",
+                  "if (result && result.accessToken) pm.collectionVariables.set('userToken', result.accessToken);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "getMember — with token (view counted)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "query GetMember($memberId: String!) {\n  getMember(memberId: $memberId) {\n    _id\n        memberType\n        memberStatus\n        memberAuthType\n        memberPhone\n        memberNick\n        memberFullName\n        memberImage\n        memberAddress\n        memberDesc\n        memberProperties\n        memberArticles\n        memberFollowers\n        memberFollowings\n        memberPoints\n        memberLikes\n        memberViews\n        memberComments\n        memberRank\n        memberWarnings\n        memberBlocks\n        deletedAt\n        createdAt\n        updatedAt\n  }\n}",
+                "variables": "{\n  \"memberId\": \"{{agentId}}\"\n}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": "WithoutGuard: token bo'lsa ko'rish (view) yoziladi va memberViews +1 bo'ladi (bir member bir marta)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test('no GraphQL errors', () => pm.expect(json.errors, JSON.stringify(json.errors)).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "getMember — guest",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "query GetMember($memberId: String!) {\n  getMember(memberId: $memberId) {\n    _id\n        memberType\n        memberStatus\n        memberAuthType\n        memberPhone\n        memberNick\n        memberFullName\n        memberImage\n        memberAddress\n        memberDesc\n        memberProperties\n        memberArticles\n        memberFollowers\n        memberFollowings\n        memberPoints\n        memberLikes\n        memberViews\n        memberComments\n        memberRank\n        memberWarnings\n        memberBlocks\n        deletedAt\n        createdAt\n        updatedAt\n  }\n}",
+                "variables": "{\n  \"memberId\": \"{{agentId}}\"\n}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": "Tokensiz ham ishlaydi, view yozilmaydi."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test('no GraphQL errors', () => pm.expect(json.errors, JSON.stringify(json.errors)).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "getAgents",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "query GetAgents($input: AgentsInquiry!) {\n  getAgents(input: $input) {\n    list {\n      _id\n          memberType\n          memberStatus\n          memberAuthType\n          memberPhone\n          memberNick\n          memberFullName\n          memberImage\n          memberAddress\n          memberDesc\n          memberProperties\n          memberArticles\n          memberFollowers\n          memberFollowings\n          memberPoints\n          memberLikes\n          memberViews\n          memberComments\n          memberRank\n          memberWarnings\n          memberBlocks\n          deletedAt\n          createdAt\n          updatedAt\n    }\n    metaCounter {\n      total\n    }\n  }\n}",
+                "variables": "{\n  \"input\": {\n    \"page\": 1,\n    \"limit\": 10,\n    \"sort\": \"createdAt\",\n    \"direction\": \"DESC\",\n    \"search\": {}\n  }\n}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": "sort: createdAt | updatedAt | memberLikes | memberViews | memberRank. search.text — nick bo'yicha qidiruv."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test('no GraphQL errors', () => pm.expect(json.errors, JSON.stringify(json.errors)).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "getAgents — search text",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "query GetAgents($input: AgentsInquiry!) {\n  getAgents(input: $input) {\n    list {\n      _id\n          memberType\n          memberStatus\n          memberAuthType\n          memberPhone\n          memberNick\n          memberFullName\n          memberImage\n          memberAddress\n          memberDesc\n          memberProperties\n          memberArticles\n          memberFollowers\n          memberFollowings\n          memberPoints\n          memberLikes\n          memberViews\n          memberComments\n          memberRank\n          memberWarnings\n          memberBlocks\n          deletedAt\n          createdAt\n          updatedAt\n    }\n    metaCounter {\n      total\n    }\n  }\n}",
+                "variables": "{\n  \"input\": {\n    \"page\": 1,\n    \"limit\": 10,\n    \"search\": {\n      \"text\": \"agent\"\n    }\n  }\n}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test('no GraphQL errors', () => pm.expect(json.errors, JSON.stringify(json.errors)).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "getAllMembersByAdmin",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "query GetAllMembersByAdmin($input: MembersInquiry!) {\n  getAllMembersByAdmin(input: $input) {\n    list {\n      _id\n          memberType\n          memberStatus\n          memberAuthType\n          memberPhone\n          memberNick\n          memberFullName\n          memberImage\n          memberAddress\n          memberDesc\n          memberProperties\n          memberArticles\n          memberFollowers\n          memberFollowings\n          memberPoints\n          memberLikes\n          memberViews\n          memberComments\n          memberRank\n          memberWarnings\n          memberBlocks\n          deletedAt\n          createdAt\n          updatedAt\n    }\n    metaCounter {\n      total\n    }\n  }\n}",
+                "variables": "{\n  \"input\": {\n    \"page\": 1,\n    \"limit\": 10,\n    \"sort\": \"createdAt\",\n    \"direction\": \"DESC\",\n    \"search\": {}\n  }\n}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test('no GraphQL errors', () => pm.expect(json.errors, JSON.stringify(json.errors)).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "getAllMembersByAdmin — filter",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "query GetAllMembersByAdmin($input: MembersInquiry!) {\n  getAllMembersByAdmin(input: $input) {\n    list {\n      _id\n          memberType\n          memberStatus\n          memberAuthType\n          memberPhone\n          memberNick\n          memberFullName\n          memberImage\n          memberAddress\n          memberDesc\n          memberProperties\n          memberArticles\n          memberFollowers\n          memberFollowings\n          memberPoints\n          memberLikes\n          memberViews\n          memberComments\n          memberRank\n          memberWarnings\n          memberBlocks\n          deletedAt\n          createdAt\n          updatedAt\n    }\n    metaCounter {\n      total\n    }\n  }\n}",
+                "variables": "{\n  \"input\": {\n    \"page\": 1,\n    \"limit\": 10,\n    \"search\": {\n      \"memberType\": \"USER\",\n      \"memberStatus\": \"ACTIVE\",\n      \"text\": \"user\"\n    }\n  }\n}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test('no GraphQL errors', () => pm.expect(json.errors, JSON.stringify(json.errors)).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "getAllMembersByAdmin — USER token (forbidden)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{userToken}}"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "query GetAllMembersByAdmin($input: MembersInquiry!) {\n  getAllMembersByAdmin(input: $input) {\n    list {\n      _id\n          memberType\n          memberStatus\n          memberAuthType\n          memberPhone\n          memberNick\n          memberFullName\n          memberImage\n          memberAddress\n          memberDesc\n          memberProperties\n          memberArticles\n          memberFollowers\n          memberFollowings\n          memberPoints\n          memberLikes\n          memberViews\n          memberComments\n          memberRank\n          memberWarnings\n          memberBlocks\n          deletedAt\n          createdAt\n          updatedAt\n    }\n    metaCounter {\n      total\n    }\n  }\n}",
+                "variables": "{\n  \"input\": {\n    \"page\": 1,\n    \"limit\": 10,\n    \"search\": {}\n  }\n}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test('fails with: Allowed only for members with specific roles!', () => pm.expect(json.errors && json.errors[0].message).to.eql(\"Allowed only for members with specific roles!\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "updateMemberByAdmin — block user",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "mutation UpdateMemberByAdmin($input: MemberUpdate!) {\n  updateMemberByAdmin(input: $input) {\n    _id\n        memberType\n        memberStatus\n        memberAuthType\n        memberPhone\n        memberNick\n        memberFullName\n        memberImage\n        memberAddress\n        memberDesc\n        memberProperties\n        memberArticles\n        memberFollowers\n        memberFollowings\n        memberPoints\n        memberLikes\n        memberViews\n        memberComments\n        memberRank\n        memberWarnings\n        memberBlocks\n        deletedAt\n        createdAt\n        updatedAt\n  }\n}",
+                "variables": "{\n  \"input\": {\n    \"_id\": \"{{userId}}\",\n    \"memberStatus\": \"BLOCK\"\n  }\n}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test('no GraphQL errors', () => pm.expect(json.errors, JSON.stringify(json.errors)).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "login — blocked user",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "mutation Login($input: LoginInput!) {\n  login(input: $input) {\n    _id\n        memberType\n        memberStatus\n        memberAuthType\n        memberPhone\n        memberNick\n        memberFullName\n        memberImage\n        memberAddress\n        memberDesc\n        memberProperties\n        memberArticles\n        memberFollowers\n        memberFollowings\n        memberPoints\n        memberLikes\n        memberViews\n        memberComments\n        memberRank\n        memberWarnings\n        memberBlocks\n        deletedAt\n        createdAt\n        updatedAt\n    accessToken\n  }\n}",
+                "variables": "{\n  \"input\": {\n    \"memberNick\": \"user{{nickSuffix}}\",\n    \"memberPassword\": \"12345\"\n  }\n}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test('fails with: You have been blocked!', () => pm.expect(json.errors && json.errors[0].message).to.eql(\"You have been blocked!\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "updateMemberByAdmin — unblock user",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "body": {
+              "mode": "graphql",
+              "graphql": {
+                "query": "mutation UpdateMemberByAdmin($input: MemberUpdate!) {\n  updateMemberByAdmin(input: $input) {\n    _id\n        memberType\n        memberStatus\n        memberAuthType\n        memberPhone\n        memberNick\n        memberFullName\n        memberImage\n        memberAddress\n        memberDesc\n        memberProperties\n        memberArticles\n        memberFollowers\n        memberFollowings\n        memberPoints\n        memberLikes\n        memberViews\n        memberComments\n        memberRank\n        memberWarnings\n        memberBlocks\n        deletedAt\n        createdAt\n        updatedAt\n  }\n}",
+                "variables": "{\n  \"input\": {\n    \"_id\": \"{{userId}}\",\n    \"memberStatus\": \"ACTIVE\"\n  }\n}"
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/graphql",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "graphql"
+              ]
+            },
+            "description": ""
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test('no GraphQL errors', () => pm.expect(json.errors, JSON.stringify(json.errors)).to.be.undefined);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
