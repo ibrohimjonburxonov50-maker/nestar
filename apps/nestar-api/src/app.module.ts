@@ -7,6 +7,7 @@ import { ApolloDriver } from '@nestjs/apollo';
 import { ComponentsModule } from './components/components.module';
 import { DatabaseModule } from './database/database.module';
 import { T } from './libs/types/common';
+import { AppResolver } from './app.resolver';
 
 @Module({
   imports: [
@@ -31,6 +32,6 @@ import { T } from './libs/types/common';
     DatabaseModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, AppResolver],
 })
 export class AppModule { }

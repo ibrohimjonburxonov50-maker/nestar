@@ -2,7 +2,7 @@ import { Field, InputType, Int } from '@nestjs/graphql';
 import { IsIn, IsNotEmpty, IsOptional, Length, Min } from 'class-validator';
 import { MemberAuthType, MemberStatus, MemberType } from '../../enums/member.enum';
 import { Direction } from '../../enums/common.enum';
-import { availableAgentSorts } from '../../config';
+import { availableAgentSorts, availableMemberSorts } from '../../config';
 
 @InputType()
 export class MemberInput {
@@ -44,7 +44,7 @@ export class LoginInput {
 
 @InputType()
 class AISearch {
-    @IsNotEmpty()
+    @IsOptional()
     @Field(() => String, { nullable: true })
     text?: string;
 }
@@ -103,7 +103,7 @@ export class MembersInquiry {
     limit: number;
 
     @IsOptional()
-    @IsIn(availableAgentSorts)
+    @IsIn(availableMemberSorts)
     @Field(() => String, { nullable: true })
     sort?: string;
 

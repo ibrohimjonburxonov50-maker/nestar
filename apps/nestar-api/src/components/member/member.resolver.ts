@@ -11,7 +11,7 @@ import { RolesGuard } from '../auth/guards/roles.guard';
 import { MemberType } from '../../libs/enums/member.enum';
 import { WithoutGuard } from '../auth/guards/without.guard';
 import { MemberUpdate } from '../../libs/dto/member/member.update';
-import { getSerialForImage, shapeIntoMongoObjectId, validMimeTypes } from '../../libs/config';
+import { getSerialForImage, shapeIntoMongoObjectId, validMimeTypes, validUploadTargets } from '../../libs/config';
 import { Message } from '../../libs/enums/common.enum';
 import { GraphQLUpload, FileUpload } from 'graphql-upload';
 import { createWriteStream } from 'fs';
@@ -56,6 +56,8 @@ export class MemberResolver {
     ): Promise<Member> {
         console.log('Mutation: updateMember');
         delete input._id;
+        delete input.memberType;
+        delete input.memberStatus;
         return await this.memberService.updateMember(memberId, input);
     }
 
@@ -105,9 +107,10 @@ export class MemberResolver {
     public async imageUploader(
         @Args({ name: 'file', type: () => GraphQLUpload })
         { createReadStream, filename, mimetype }: FileUpload,
-        @Args('target') target: String,
+        @Args('target') target: string,
     ): Promise<string> {
         console.log('Mutation: imageUploader');
+        if (!validUploadTargets.includes(target)) throw new Error(Message.BAD_REQUEST);
 
         if (!filename) throw new Error(Message.UPLOAD_FAILED);
         const validMime = validMimeTypes.includes(mimetype);
@@ -120,7 +123,7 @@ export class MemberResolver {
         const result = await new Promise((resolve, reject) => {
             stream
                 .pipe(createWriteStream(url))
-                .on('finish', async () => resolve(true))
+                .on('finish', () => resolve(true))
                 .on('error', () => reject(false));
         });
         if (!result) throw new Error(Message.UPLOAD_FAILED);
@@ -133,12 +136,13 @@ export class MemberResolver {
     public async imagesUploader(
         @Args('files', { type: () => [GraphQLUpload] })
         files: Promise<FileUpload>[],
-        @Args('target') target: String,
+        @Args('target') target: string,
     ): Promise<string[]> {
         console.log('Mutation: imagesUploader');
+        if (!validUploadTargets.includes(target)) throw new Error(Message.BAD_REQUEST);
 
         const uploadedImages = [];
-        const promisedList = files.map(async (img: Promise<FileUpload>, index: number): Promise<Promise<void>> => {
+        const promisedList = files.map(async (img: Promise<FileUpload>, index: number): Promise<void> => {
             try {
                 const { filename, mimetype, encoding, createReadStream } = await img;
 

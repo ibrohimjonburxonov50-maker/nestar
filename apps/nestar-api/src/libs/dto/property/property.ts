@@ -86,8 +86,8 @@ export class Property {
 @ObjectType()
 export class Properties {
     @Field(() => [Property])
-    data: Property[];
+    list: Property[];
 
     @Field(() => [TotalCounter], { nullable: true })
-    totalCounters?: TotalCounter[];
+    metaCounter?: TotalCounter[];
 }
