@@ -23,13 +23,13 @@ export class MemberResolver {
     @Mutation(() => Member)
     public async signup(@Args('input') input: MemberInput): Promise<Member> {
         console.log('Mutation: signup');
-        return this.memberService.signup(input);
+        return await this.memberService.signup(input);
     }
 
     @Mutation(() => Member)
     public async login(@Args('input') input: LoginInput): Promise<Member> {
         console.log('Mutation: login');
-        return this.memberService.login(input);
+        return await this.memberService.login(input);
     }
 
     @UseGuards(AuthGuard)
@@ -56,7 +56,7 @@ export class MemberResolver {
     ): Promise<Member> {
         console.log('Mutation: updateMember');
         delete input._id;
-        return this.memberService.updateMember(memberId, input);
+        return await this.memberService.updateMember(memberId, input);
     }
 
     @UseGuards(WithoutGuard)
@@ -67,7 +67,7 @@ export class MemberResolver {
     ): Promise<Member> {
         console.log('Query: getMember');
         const targetId = shapeIntoMongoObjectId(input);
-        return this.memberService.getMember(memberId, targetId);
+        return await this.memberService.getMember(memberId, targetId);
     }
 
     @UseGuards(WithoutGuard)
@@ -77,7 +77,7 @@ export class MemberResolver {
         @AuthMember('_id') memberId: ObjectId,
     ): Promise<Members> {
         console.log('Query: getAgents');
-        return this.memberService.getAgents(memberId, input);
+        return await this.memberService.getAgents(memberId, input);
     }
 
     /** ADMIN */
@@ -167,3 +167,5 @@ export class MemberResolver {
         return uploadedImages;
     }
 }
+
+

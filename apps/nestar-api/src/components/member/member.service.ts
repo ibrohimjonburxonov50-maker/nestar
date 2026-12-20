@@ -53,6 +53,9 @@ export class MemberService {
     }
 
     public async updateMember(memberId: ObjectId, input: MemberUpdate): Promise<Member> {
+        if (input.memberPassword) {
+            input.memberPassword = await this.authService.hashPassword(input.memberPassword);
+        }
         const result: Member = await this.memberModel
             .findOneAndUpdate(
                 {
@@ -63,7 +66,7 @@ export class MemberService {
                 { new: true },
             )
             .exec();
-        if (!result) throw new InternalServerErrorException(Message.UPLOAD_FAILED);
+        if (!result) throw new InternalServerErrorException(Message.UPDATE_FAILED);
 
         result.accessToken = await this.authService.createToken(result);
         return result;
@@ -144,6 +147,9 @@ export class MemberService {
     }
 
     public async updateMemberByAdmin(input: MemberUpdate): Promise<Member> {
+        if (input.memberPassword) {
+            input.memberPassword = await this.authService.hashPassword(input.memberPassword);
+        }
         const result: Member = await this.memberModel.findOneAndUpdate({ _id: input._id }, input, { new: true }).exec();
         if (!result) throw new InternalServerErrorException(Message.UPDATE_FAILED);
         return result;
@@ -153,7 +159,7 @@ export class MemberService {
         const { _id, targetKey, modifier } = input;
         return await this.memberModel
             .findOneAndUpdate(
-                _id,
+                { _id: _id },
                 {
                     $inc: { [targetKey]: modifier },
                 },
